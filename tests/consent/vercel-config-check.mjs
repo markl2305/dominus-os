@@ -25,7 +25,8 @@ ok(!t.error, `getTransformedRoutes compiles rewrites/redirects/headers: ${t.erro
 
 const html = ['/', '/whitepaper', '/privacy', '/index.html', '/whitepaper.html', '/privacy.html'];
 const assets = ['/styles.css', '/consent/consent.js', '/favicon.ico', '/icons/pwa/icon-192.png', '/DominusOS_White_Paper_v3.pdf', '/sitemap.xml'];
-const rules = config.headers || [];
+const all = config.headers || [];
+const rules = all.filter((r) => r.headers.some((h) => h.key === 'Set-Cookie')); // the consent-cookie rules
 const matches = (rule, p) => new RegExp(ru.sourceToRegex(rule.source).src).test(p);
 const setRules = rules.filter((r) => r.headers.some((h) => /^consent_gpc=1;/.test(h.value)));
 const clrRules = rules.filter((r) => r.headers.some((h) => /^consent_gpc=;.*Max-Age=0/.test(h.value)));
@@ -35,5 +36,8 @@ for (const p of assets) ok(!rules.some((r) => matches(r, p)), `asset ${p} is NOT
 for (const r of setRules) ok(r.has.some((h) => h.type === 'header' && h.key === 'sec-gpc' && h.value === '1') && !r.missing, `set rule ${r.source}: only when Sec-GPC: 1`);
 for (const r of clrRules) ok(r.has.some((h) => h.type === 'cookie' && h.key === 'consent_gpc') && r.missing.some((h) => h.type === 'header' && h.key === 'sec-gpc' && h.value === '1'), `clear rule ${r.source}: only when the cookie exists and Sec-GPC: 1 is missing`);
 for (const r of rules) for (const h of r.headers) ok(/; Path=\//.test(h.value) && /SameSite=Lax/.test(h.value) && /; Secure$/.test(h.value), `${h.key} on ${r.source} carries Path=/, SameSite=Lax, Secure`);
+const sec = all.filter((r) => !rules.includes(r));
+ok(sec.length === 1 && [...html, ...assets, '/.well-known/security.txt'].every((p) => matches(sec[0], p)), 'one security-header rule covers every path');
+for (const k of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy']) ok(sec[0].headers.some((h) => h.key === k), `security rule sends ${k}`);
 console.log(`vercel.json: ${out.length - failures} of ${out.length} checks passed`);
 process.exit(failures ? 1 : 0);

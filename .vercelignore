@@ -4,3 +4,10 @@
 # scripts/check-formal-verification-receipt.mjs is the buildCommand and must be uploaded.
 tests/
 evidence/
+# Repo-only files (2026-11-28). scripts/ and docs/ stay: the buildCommand reads them.
+/.vercel/
+/.gitignore
+/README.md
+/CONTACT.md
+/SECURITY.md
+.DS_Store
