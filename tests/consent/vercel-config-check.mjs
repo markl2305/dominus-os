@@ -39,5 +39,6 @@ for (const r of rules) for (const h of r.headers) ok(/; Path=\//.test(h.value) &
 const sec = all.filter((r) => !rules.includes(r));
 ok(sec.length === 1 && [...html, ...assets, '/.well-known/security.txt'].every((p) => matches(sec[0], p)), 'one security-header rule covers every path');
 for (const k of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Content-Security-Policy']) ok(sec[0].headers.some((h) => h.key === k), `security rule sends ${k}`);
+ok(sec[0].headers.some((h) => h.key === 'Permissions-Policy' && h.value === 'camera=(), microphone=(self), geolocation=()'), 'Permissions-Policy lets this origin use the microphone (Ask Sabina voice), not camera or geolocation');
 console.log(`vercel.json: ${out.length - failures} of ${out.length} checks passed`);
 process.exit(failures ? 1 : 0);
