@@ -1,0 +1,103 @@
+.field{position:relative;background:radial-gradient(ellipse 72% 66% at 77% 29%,#122334 0%,#09111b 46%,#06090e 92%);isolation:isolate;overflow:clip}
+.sculpture{height:100svh;position:sticky;top:0;overflow:clip;z-index:-1;pointer-events:none}
+#light{position:absolute;left:calc(50% + min(24vw,460px));top:51%;translate:-50% -50%;width:min(70vw,128svh,1490px);height:auto;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 96%,transparent)}
+.hero{display:grid;grid-template-rows:1fr auto;align-items:center;min-height:100svh;gap:2.7svh;padding-block:calc(var(--head) + 3svh) max(24px,4svh);position:relative}
+.focus{width:52%;position:relative}
+.focus h1{font-size:clamp(56px,min(7.9vw,13svh),158px);line-height:1.01;margin:.25em 0 .19em -.052em;white-space:normal}
+.focus h1 em{font-size:1.12em;letter-spacing:-.066em;padding-right:.13em}
+.focus p,.trial .situation{font-size:clamp(18px,1.4vw,25px);letter-spacing:-.03em;color:#c2cbd5;max-width:36ch;line-height:1.5}
+.ctas{margin-top:clamp(24px,3.7svh,52px)}
+.focus .primary{color:#15120d;background:linear-gradient(115deg,#ffedcb,#efbd7c)}
+.focus .primary:hover{background:#fff3d6}
+.trial{min-height:100svh;display:grid;align-items:center;padding-block:max(84px,9svh);scroll-margin-top:0}
+.trial .demo{width:49%;max-width:640px}
+.trial h2{font-size:clamp(56px,5.3vw,101px);margin-block:.35em .3em}
+.outcomes{display:flex;gap:clamp(6px,.65vw,14px);flex-wrap:wrap;margin:30px 0 24px}
+.outcomes button{border-radius:100px;border:1px solid #ffffff45;font-size:clamp(14px,1.03vw,18px);min-height:44px;padding:10px 16px;line-height:1.24}
+.outcomes button:hover{background:#ffffff15}
+.outcomes button[aria-pressed=true]{background:#f4d29c;color:#110e0a;border-color:#f4d29c}
+.storyline{display:grid;grid-template-columns:1fr;gap:8px;min-height:280px;align-content:start;border-top:1px solid #ffffff26;padding-top:24px}
+.storyline h3{font-size:clamp(21px,1.63vw,31px);letter-spacing:-.03em}.storyline p{max-width:49ch;line-height:1.53}
+#conclusion{margin-top:12px;color:#efd2aa}
+.still-motion .scroll span:after{animation:none}
+@media(min-width:801px) and (min-aspect-ratio:9/10){
+ /* Share the illustration across the hero and example. Its sticky bounds
+    end at the last row, so it leaves with the example in either scroll direction. */
+ .field{display:grid;grid-template-columns:minmax(0,1fr)}
+ .sculpture{grid-area:1/1/3/2;align-self:start}
+ .field .hero{grid-area:1/1}
+ .field .trial{grid-area:2/1}
+ .hero .focus p{max-width:min(35ch,88%)}
+ .focus .ctas{margin-right:5%}
+ .field .hero,.field .trial{container:width / inline-size}
+ @container width (max-width:57em){.focus h1{font-size:8.4cqw}.focus p,.trial .situation{font-size:max(16px,1.9cqw)}.focus .ctas{gap:12px 16px}.focus .ctas a{font-size:max(14px,1.51cqw)}}
+}
+@media(max-width:800px),(max-aspect-ratio:9/10){
+ .field{--art:min(72vw,36svh,490px);background:radial-gradient(ellipse 120% 70% at 70% 21%,#102031,#060a11 72%)}
+ .sculpture{position:absolute;top:var(--head);width:100%;height:calc(var(--art) + 36px);margin:0;mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent)}
+ #light{width:auto;height:133%;left:52%;top:53%}
+ .hero{padding-top:calc(var(--head) + var(--art) + 27px);gap:28px;text-align:center;min-height:100svh;padding-bottom:24px}
+ .hero .focus{width:100%}.hero .overline{justify-content:center;font-size:10px}.hero .overline:before{display:none}
+ .hero h1{font-size:clamp(43px,min(14.3vw,7.42svh),93px);line-height:1.006;margin:.29em 0 .21em}
+ .focus p,.trial .situation{font-size:clamp(16px,2.7vw,20px);margin:auto;line-height:1.44;max-width:37ch}
+ .focus .ctas{margin-top:24px;gap:14px 18px}.focus .ctas a{font-size:14px;min-height:47px}
+ .trial{min-height:auto;padding-block:66px;border-top:1px solid #ffffff20}.trial .demo{width:100%;margin:auto}.trial .situation{margin-left:0}
+ .outcomes{display:grid;grid-template-columns:1fr 1fr}.storyline{min-height:300px}
+ .trial h2{font-size:clamp(40px,10.2vw,72px)}.outcomes button{padding-inline:10px}
+}
+@media(max-width:370px){.hero h1{font-size:13.2vw}.focus .ctas a{font-size:13px;padding-inline:12px}.focus .ctas{gap:8px}.focus .ctas .simple{padding-inline:0}.field{--art:min(65vw,30svh)}}
+@media(min-width:801px) and (max-height:560px){.focus h1{font-size:7vw}}
+
+#mini-light{display:none}
+.focus h1 span,.focus h1 em{display:block;width:max-content}
+.focus h1 span,.focus h1 em{max-width:100%;text-wrap:balance}
+.hero .focus h1{max-width:95%;line-height:1.01}
+.hero .focus h1 em{line-height:.99}
+@media(max-width:800px),(max-aspect-ratio:9/10){.hero .focus h1{max-width:100%}}
+@media(max-width:800px),(max-aspect-ratio:9/10){
+ .focus h1 span,.focus h1 em{margin:auto}
+ .trial{padding-block:36px 60px;scroll-margin-top:0}
+ .trial h2{margin:.27em 0 .28em}
+ .trial .situation{font-size:clamp(16px,2.6vw,19px)}
+ .outcomes{margin:10px 0 20px}
+ .trialArt{width:100%;height:clamp(132px,20svh,210px);position:relative;overflow:clip;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
+ #mini-light{display:block;height:130%;width:auto;position:absolute;left:50%;top:50%;translate:-50% -50%}
+ .storyline{padding-top:17px}
+ .storyline p{font-size:16px;line-height:1.46}
+}
+@media(max-width:430px){.field .trial{padding-top:20px}.hero .footline{padding-right:76px}}
+@media(max-width:385px){.field .trial h2{font-size:10vw}.hero .scroll{font-size:9px}.hero .footline{padding-right:62px}}
+@media(prefers-reduced-motion:reduce){.field #motion{display:none}}
+
+.hero,.trial{grid-template-columns:minmax(0,1fr)}
+.hero .focus,.trial .demo,.outcomes>*{min-width:0}
+.hero .focus h1 span,.hero .focus h1 em{width:max-content;max-width:100%;white-space:nowrap;font-size:calc(1em * var(--factor,1))}
+.hero .focus h1 em{font-size:calc(1.12em * var(--factor,1))}
+.nav.crest .brand{font-size:0!important;line-height:1}.nav.crest .brand img{width:36px}
+.nav.crest .brand span{display:none}
+.nav.crest .outline svg{display:none}
+.nav.compact #burger{width:44px;height:44px;display:grid;place-content:center;gap:6px;margin-right:-8px}
+.nav.compact #burger i{background:currentColor;width:22px;height:1.5px;transition:transform .23s}
+.expanded .nav.compact #burger i:first-child{transform:translateY(3.75px) rotate(45deg)}
+.expanded .nav.compact #burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.nav.compact nav{position:absolute;top:100%;inset-inline:0;background:#080c12;padding:12px var(--edge) 22px;display:none;box-shadow:0 22px 52px #0004}
+.expanded .nav.compact nav{display:block}
+.nav.compact nav a{display:block;font-size:23px;padding:19px 0}
+.nav.compact .actions{gap:14px}
+@media(max-width:800px),(max-aspect-ratio:9/10){.hero .footline{min-width:0}.hero .scroll{letter-spacing:.045em;text-align:left}.hero .focus{display:grid;grid-template-columns:minmax(0,1fr)}.hero .focus .overline{white-space:normal;text-align:center}.hero .focus h1{margin-inline:0;width:100%}}
+
+
+/* Amber is complementary to the navy in the illuminated field. */
+.nav .outline, .field .focus .primary, #contact .primary {
+  color: #070b11;
+  background: #ff9933;
+  border-color: transparent;
+}
+.nav .outline:hover, .field .focus .primary:hover, #contact .primary:hover { background: #ffb266 }
+.nav .outline:focus-visible, .field .focus .primary:focus-visible, #contact .primary:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+footer .wrap.partners { padding: 20px 0 90px; justify-content: flex-start; gap: 1rem 2rem }
+.partners .nv-badge img { width: 136px; height: auto }
+.partners .nv-legal { max-width: 68ch; color: #aab5c1; font-size: .8rem; line-height: 1.5; margin: 0 }

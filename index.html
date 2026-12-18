@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-theme="dark" data-theme-pref="system">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -13,32 +13,18 @@
   <meta property="og:image" content="https://dominusos.ai/assets/brand/dominusos-og-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="/icons/favicon.ico?v=20261013" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=20261013">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=20261013">
   <link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-touch-icon-167.png?v=20261013">
   <link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-touch-icon-152.png?v=20261013">
   <link rel="manifest" href="/icons/site.webmanifest?v=20261013">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EFE7D8">
-  <meta name="theme-color" content="#18262A">
-  <meta name="color-scheme" content="dark light">
-<script>
-/* Pre-paint theme resolution: runs before first paint, so there is never a
-   wrong-theme frame. Dark is the base; System follows the OS. Storage may be
-   blocked, so it is wrapped. */
-(function () {
-  var d = document.documentElement, p = 'system';
-  try { var s = localStorage.getItem('dos-theme'); if (s === 'dark' || s === 'light') p = s; } catch (e) {}
-  var light = p === 'light' || (p === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
-  d.setAttribute('data-theme-pref', p);
-  d.setAttribute('data-theme', light ? 'light' : 'dark');
-  d.className = d.className.replace('no-js', 'js');
-})();
-</script>
-  <link rel="stylesheet" href="/styles.css?v=20261015p">
+  <meta name="theme-color" content="#070b11">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="/assets/authority/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/authority/page.css">
+  <link rel="stylesheet" href="/assets/authority/gate.css">
+  <script src="/assets/authority/gate.js" defer></script>
 <!-- Analytics consent gate (compliance P1-1h, Mark 2026-10-12; by region, Mark 2026-10-14/15, shared memory 77550c45).
      In the EU/EEA, UK, Switzerland (+11 related territories) and when the country is unknown, Google Analytics 4
      (G-Z0BTF1J29X) and Vercel Web Analytics load ONLY after a visitor presses "Allow analytics". Elsewhere they are
@@ -52,409 +38,104 @@
 <script>window.CONSENT_CONFIG = { storageKey: 'dos-consent', privacyHref: '/privacy', ga4: 'G-Z0BTF1J29X', linkedin: null, vercel: true, privatePaths: '^/(api|chat|login|graph|command|transcribe)(/|$)', regionalDefault: true };</script>
 <script src="/consent/consent.js"></script>
 </head>
-<body class="page-index">
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="DominusOS, back to the top">
-      <img src="/assets/brand/dominusos-shield-96.png" alt="" width="34" height="34">
-      <span class="brand-name">DominusOS</span>
-    </a>
-    <div class="nav-mid">
-      <button class="where" id="where" type="button" aria-expanded="false" aria-controls="index" data-top="Overview">
-        <span class="n"></span><span class="name">Overview</span>
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      </button>
-    </div>
-    <div class="nav-right">
-      <a class="nav-link paper-link" href="/whitepaper">White Paper (March 2026, historical)</a>
-      <a class="pill pill-solid nav-cta" href="#contact">Contact</a>
-    </div>
-  </div>
-</header>
-
-<nav class="index" id="index" aria-label="Site index" inert>
-  <div class="group">
-    <h2>On this page</h2>
-    <ol id="indexList"></ol>
-  </div>
-  <div class="group">
-    <h2>Pages</h2>
-    <ul>
-      <li><a href="/" aria-current="page">DominusOS</a></li>
-      <li><a class="paper" href="/whitepaper">White Paper (March 2026, historical)</a></li>
-      <li><a href="/privacy">Privacy notice</a></li>
-    </ul>
-  </div>
-</nav>
-
+<body id="top">
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z" stroke-width="2"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</defs></svg>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="DominusOS home"><img width="36" height="36" src="/assets/brand/dominusos-shield-96.png" alt="">Dominus<span>OS</span></a>
+  <nav id="links" aria-label="Primary"><a href="#record">How it works</a><a href="#design">Technical detail</a></nav>
+  <div class="actions"><a class="outline" href="#contact">Get in touch <svg><use href="#out"/></svg></a><button id="burger" aria-controls="links" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div>
+</div></header>
 <main id="main">
-
-<!-- ================================================= HERO: one statement, on the shield's dark stage -->
-<section class="stage hero2" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero2-in">
-    <img class="hero2-crest" src="/assets/brand/dominusos-logo-transparent-256.png" alt="DominusOS crest" width="128" height="128">
-    <p class="kicker">DominusOS · Authority and execution control behind Sabina</p>
-    <h1 class="mega" id="hero-title">Authority controls for <em>Sabina&rsquo;s supported work.</em></h1>
-    <p class="hero2-lead">DominusOS supplies authority controls for supported paths. Sabina includes Forge for structured business records.</p>
-    <div class="hero2-actions">
-      <a class="pill pill-solid" href="#flow">See How It Works <span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a class="pill pill-ghost" href="https://withsabina.ai/evaluate">See Sabina work <span class="arr" aria-hidden="true">&rarr;</span></a>
+<section class="field">
+  <div class="sculpture" aria-hidden="true"><canvas id="light" width="1080" height="900"></canvas></div>
+  <div class="wrap hero" id="guarantees">
+    <div class="focus">
+      <div class="overline">The kernel behind Sabina</div>
+      <h1><span>She learns.</span><em>You decide.</em></h1>
+      <p>Sabina learns how your business works. Your company sets the rules. DominusOS checks them before Sabina acts.</p>
+      <div class="ctas"><a href="#record" class="primary">See how it works <svg class="down"><use href="#forward"/></svg></a><a class="simple" href="https://withsabina.ai/">Meet Sabina <svg><use href="#out"/></svg></a></div>
     </div>
-    <p class="hero2-note"><a href="https://withsabina.ai/evaluate">Start with the work and company information you want to evaluate. <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+    <div class="footline"><a class="scroll" href="#record"><span></span>Follow one decision</a>
+    <button id="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button></div>
   </div>
-</section>
-
-<!-- ================================================= AT A GLANCE: the three guarantees as tiles -->
-<section class="glance2" id="guarantees" data-n="I" data-name="Supported controls" aria-labelledby="h-glance">
-  <div class="wrap">
-    <p class="kicker kicker-dim" id="h-glance">Three supported-path controls</p>
-    <div class="glance2-grid">
-      <article class="g-tile">
-        <span class="g-ix">I</span>
-        <h2 class="g-t">Bounded Authority</h2>
-        <p class="g-p">Supported capabilities are checked against the authority granted.</p>
-        <details class="g-more"><summary>More <span class="plus" aria-hidden="true"></span></summary>
-          <p>On admitted governed paths, owner restrictions constrain execution. Widening authority requires deliberate confirmation; model observations do not grant it. Verify enforcement and revocation for the path and version in use.</p>
-        </details>
-      </article>
-      <article class="g-tile">
-        <span class="g-ix">II</span>
-        <h2 class="g-t">Attributable Action</h2>
-        <p class="g-p">On supported governed paths, attempted actions are recorded before execution, including refusals and approval waits.</p>
-        <details class="g-more"><summary>More <span class="plus" aria-hidden="true"></span></summary>
-          <p>On those paths, standing rules identify their author and date. Check that revocation stops new work and preserves past records in the deployed version.</p>
-        </details>
-      </article>
-      <article class="g-tile">
-        <span class="g-ix">III</span>
-        <h2 class="g-t">Receipt Before Speech</h2>
-        <p class="g-p">Supported completion checks require a saved result before a booking, send or change is described as complete.</p>
-        <details class="g-more"><summary>More <span class="plus" aria-hidden="true"></span></summary>
-          <p>This describes the supported completion-check path, not all speech or messaging. Inspect the relevant channel, failure case and resulting record before relying on it.</p>
-        </details>
-      </article>
+  <section class="wrap trial" id="record" aria-labelledby="scenario">
+    <div class="demo">
+     <div class="overline">A scheduling example</div>
+     <span id="flow"></span><h2 id="scenario">May she <em>move it?</em></h2>
+     <p class="situation">A customer wants to move a service call from 10 AM to 2 PM. Sabina finds an opening. Your company requires approval to change the booking.</p>
+     <div class="trialArt"><canvas aria-hidden="true" id="mini-light"></canvas></div>
+     <div class="outcomes" role="group" aria-label="Try a simulated outcome">
+      <button data-pick="wait" aria-pressed="true">Waiting</button><button data-pick="yes" aria-pressed="false">Approve once</button><button data-pick="denied" aria-pressed="false">Deny</button><button data-pick="unknown" aria-pressed="false">No receipt</button>
+     </div>
+     <div class="storyline" aria-live="polite" aria-atomic="true">
+      <h3 id="situation">Approval required</h3><p id="why">The calendar still says 10 AM. Sabina can suggest a time, but your rule requires approval to move the visit.</p>
+      <h3 id="conclusion">No change</h3><p id="receipt">The request is recorded. No update is sent to the calendar.</p>
+     </div>
     </div>
-  </div>
-</section>
-
-<!-- ================================================= AUTHORITY FLOWS: interactive explainer -->
-<section class="chap" id="flow" data-n="II" data-name="How authority flows" aria-labelledby="h-flow">
-  <span id="authority" class="anchor" aria-hidden="true"></span>
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">Authority Structure</p>
-      <h2 class="big" id="h-flow">Define the work. Confirm the scope. <em>Preserve the record.</em></h2>
-      <p class="chap-lead">Company rules define what she may do, when approval is required, and how permitted work is recorded. Sabina&rsquo;s understanding of the company can grow. Her authority continues to come from the permissions the company grants.</p>
-    </header>
-    <div class="flow reveal">
-      <div class="flow-stack">
-        <div class="flow-cap">
-          <span class="flow-cap-k">Your company</span>
-          <span class="flow-cap-t">The authorized business sets boundaries.</span>
+  </section>
+ </section>
+  <section id="design" class="paper">
+    <div class="wrap">
+      <p class="overline">Technical detail</p>
+      <h2 id="authority">What gives an action <em>authority?</em></h2>
+      <div id="architecture" class="columns">
+        <div>
+          <p id="problem" class="large">Learning helps Sabina understand the work. Only your company can grant her new permissions.</p>
+          <p>Dominus Foundry operates Sabina. Forge is her work memory. DominusOS holds the rules that govern supported actions.</p>
+          <a class="simple" href="/whitepaper">White paper, March 2026 <svg><use href="#out"/></svg></a>
+          <p id="direction" class="caveat">A historical account of the design. Ask which controls apply to your workflow today.</p>
+          <a class="simple" href="https://withsabina.ai/trust">How Sabina handles your data <svg><use href="#out"/></svg></a>
         </div>
-        <ol class="flow-tabs" role="tablist" aria-label="How authority flows" aria-orientation="vertical">
-        <li role="presentation"><button class="flow-step" role="tab" id="tab-restriction" aria-controls="pan-restriction" aria-selected="true" data-step="restriction"><span class="fs-n">1</span><span class="fs-t">Restriction</span><svg class="fs-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></li>
-        <li role="presentation"><button class="flow-step" role="tab" id="tab-permit" aria-controls="pan-permit" aria-selected="false" data-step="permit"><span class="fs-n">2</span><span class="fs-t">Permit</span><svg class="fs-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></li>
-        <li role="presentation"><button class="flow-step" role="tab" id="tab-record" aria-controls="pan-record" aria-selected="false" data-step="record"><span class="fs-n">3</span><span class="fs-t">Record</span><svg class="fs-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></li>
-        <li role="presentation"><button class="flow-step" role="tab" id="tab-attestation" aria-controls="pan-attestation" aria-selected="false" data-step="attestation"><span class="fs-n">4</span><span class="fs-t">Attestation</span><svg class="fs-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></li>
-        </ol>
-        <div class="flow-cap flow-cap-end">
-          <span class="flow-cap-k">Sabina</span>
-          <span class="flow-cap-t">Sabina works within it.</span>
-        </div>
-      </div>
-      <div class="flow-panels">
-        <div class="flow-panel" role="tabpanel" id="pan-restriction" aria-labelledby="tab-restriction">
-          <span class="fp-k">Step 1 of 4</span>
-          <h3 class="fp-t">Restriction</h3>
-          <p>The supported rule grammar expresses restrictions, not grants. A boundary must be accepted and enforced by that path; receipt of a message alone is not evidence that enforcement changed.</p>
-        </div>
-        <div class="flow-panel" role="tabpanel" id="pan-permit" aria-labelledby="tab-permit">
-          <span class="fp-k">Step 2 of 4</span>
-          <h3 class="fp-t">Permit</h3>
-          <p>On supported governed paths, an external effect requires a permit for the exact action &mdash; tenant, capability, arguments and a time window, signed once and consumed once. Registry changes invalidate permits on those paths; this is not a claim that every Sabina capability is admitted.</p>
-        </div>
-        <div class="flow-panel" role="tabpanel" id="pan-record" aria-labelledby="tab-record">
-          <span class="fp-k">Step 3 of 4</span>
-          <h3 class="fp-t">Record</h3>
-          <p>On supported governed paths, attempted work is recorded before execution and its result afterwards. Inspect the grant or approval that authorized it; the absence of a restriction is not itself a grant.</p>
-        </div>
-        <div class="flow-panel" role="tabpanel" id="pan-attestation" aria-labelledby="tab-attestation">
-          <span class="fp-k">Step 4 of 4</span>
-          <h3 class="fp-t">Attestation</h3>
-          <p>The design requires a time-limited, signed attestation of admitted capabilities. When it lapses, those capabilities must return to propose-only. Availability and enforcement are checked for the specific supported path before a company relies on it.</p>
-        </div>
-        <div class="flow-nav">
-          <button class="pill pill-ghost pill-sm" type="button" data-flow="prev" aria-label="Previous step">&larr; Previous</button>
-          <button class="pill pill-ghost pill-sm" type="button" data-flow="next" aria-label="Next step">Next &rarr;</button>
+        <div class="detail" id="production">
+          <details open><summary><span>01</span>Rules and grants</summary>
+            <p>Your company defines the work and its limits. A restriction can narrow what Sabina may do. It cannot create permission. Where revocation is enforced, withdrawing permission stops new work and leaves the history intact.</p>
+          </details>
+          <details><summary><span>02</span>One action, one permit</summary>
+            <p>For actions on the permit path, the system checks a signed, single-use permit against the company, the exact action and inputs, and the time window. Changing the appointment or the time requires a fresh check.</p>
+          </details>
+          <details><summary><span>03</span>Action records</summary>
+            <p>On supported paths, DominusOS records the attempt before execution, including refusals and waits for approval. Where a completion check applies, Sabina needs a saved result before she can report success.</p>
+          </details>
+          <details id="kill-switch"><summary><span>04</span>Stop control</summary>
+            <p>The stop switch blocks new work on gated paths. Some processes can continue, and a caller may hear a line already in progress.</p>
+          </details>
+          <details><summary><span>05</span>Evidence and expiry</summary>
+            <p>The design ties a capability to signed evidence, an expiry and a specific code revision. Missing or expired evidence should take that capability back to proposing only. Verify this against the deployed version.</p>
+          </details>
         </div>
       </div>
     </div>
-    <p class="chap-note reveal">Broader permission follows the approved confirmation process; it does not appear because the model learned something new or because one action was approved once. On supported governed paths, revocation blocks future work under the withdrawn authority. It does not erase the record or reverse an action already completed.</p>
-  </div>
-</section>
-
-<!-- ================================================= ONE ACTION: the path, interactive -->
-<section class="chap chap-alt" id="architecture" data-n="III" data-name="One action, end to end" aria-labelledby="h-arch">
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">How It Works &mdash; Technical Detail</p>
-      <h2 class="big" id="h-arch">A supported action. <em>A record and an exact permit.</em></h2>
-    </header>
-    <div class="arch2 reveal">
-      <figure class="path-fig tile" id="pathFig">
-        <div class="path-tools">
-          <span class="mono-label">Follow one action</span>
-          <div class="seg" id="pathSeg" role="radiogroup" aria-label="Outcome">
-            <button type="button" role="radio" data-v="approval" aria-checked="false" aria-label="Approval required"><span class="long">Approval required</span><span class="short" aria-hidden="true">Approval</span></button>
-            <button type="button" role="radio" data-v="permitted" aria-checked="false">Permitted</button>
-            <button type="button" role="radio" data-v="uncertain" aria-checked="false" aria-label="Fails or uncertain"><span class="long">Fails or uncertain</span><span class="short" aria-hidden="true">Uncertain</span></button>
-          </div>
-        </div>
-          <svg class="path-wide" viewBox="0 0 1144 468" role="img" aria-labelledby="pathTitleW">
-          <title id="pathTitleW">The path of one action: prepared, authority checked, then it waits for approval, or it is permitted and carried out; a completed result is recorded, and a failed or uncertain one is not described as completed.</title>
-          <path class="pedge" data-on="approval permitted uncertain" d="M264 182 H304"/>
-          <path class="pedge" data-on="approval" d="M552 182 C572 182 572 70 592 70"/>
-          <path class="pedge" data-on="permitted uncertain" d="M552 182 C572 182 572 294 592 294"/>
-          <path class="pedge" data-on="permitted" d="M840 294 C860 294 860 238 880 238"/>
-          <path class="pedge" data-on="uncertain" d="M840 294 C860 294 860 350 880 350"/>
-          <g class="pnode" data-on="approval permitted uncertain"><rect x="16" y="136" width="248" height="92" rx="3"/><text class="t" x="34" y="168">Prepared</text><text class="s" x="34" y="190">A customer-facing</text><text class="s" x="34" y="210">follow-up</text></g>
-          <g class="pnode" data-on="approval permitted uncertain"><rect x="304" y="136" width="248" height="92" rx="3"/><text class="t" x="322" y="168">Authority checked</text><text class="s" x="322" y="190">Current authority for that</text><text class="s" x="322" y="210">company and responsibility</text></g>
-          <g class="pnode" data-on="approval"><rect x="592" y="24" width="248" height="92" rx="3"/><text class="t" x="610" y="56">Approval required</text><text class="s" x="610" y="78">The action waits</text></g>
-          <g class="pnode" data-on="permitted uncertain"><rect x="592" y="248" width="248" height="92" rx="3"/><text class="t" x="610" y="280">Permitted</text><text class="s" x="610" y="302">The supported execution path</text><text class="s" x="610" y="322">carries it out</text></g>
-          <g class="pnode" data-on="permitted"><rect x="880" y="192" width="248" height="92" rx="3"/><text class="t" x="898" y="224">Completed</text><text class="s" x="898" y="246">Records the result</text></g>
-          <g class="pnode" data-on="uncertain"><rect x="880" y="304" width="248" height="92" rx="3"/><text class="t" x="898" y="336">Fails or uncertain</text><text class="s" x="898" y="358">Must not be described</text><text class="s" x="898" y="378">as completed</text></g>
-          <g class="prail" data-on="approval permitted uncertain"><line x1="16" y1="452" x2="1128" y2="452"/><text x="16" y="438">SUPPORTED ACTIONS ARE RECORDED BEFORE EXECUTION</text></g>
-          </svg>
-          <svg class="path-tall" viewBox="0 0 330 732" role="img" aria-labelledby="pathTitleT">
-          <title id="pathTitleT">The path of one action: prepared, authority checked, then it waits for approval, or it is permitted and carried out; a completed result is recorded, and a failed or uncertain one is not described as completed.</title>
-          <path class="pedge" data-on="approval permitted uncertain" d="M165 100 V120"/>
-          <path class="pedge" data-on="approval permitted uncertain" d="M22 212 V278"/>
-          <path class="pedge" data-on="approval" d="M22 278 H36"/>
-          <path class="pedge" data-on="permitted uncertain" d="M22 278 V390 H36"/>
-          <path class="pedge" data-on="permitted uncertain" d="M50 436 V502"/>
-          <path class="pedge" data-on="permitted" d="M50 502 H64"/>
-          <path class="pedge" data-on="uncertain" d="M50 502 V614 H64"/>
-          <g class="pnode" data-on="approval permitted uncertain"><rect x="8" y="8" width="314" height="92" rx="3"/><text class="t" x="26" y="40">Prepared</text><text class="s" x="26" y="62">A customer-facing</text><text class="s" x="26" y="82">follow-up</text></g>
-          <g class="pnode" data-on="approval permitted uncertain"><rect x="8" y="120" width="314" height="92" rx="3"/><text class="t" x="26" y="152">Authority checked</text><text class="s" x="26" y="174">Current authority for that</text><text class="s" x="26" y="194">company and responsibility</text></g>
-          <g class="pnode" data-on="approval"><rect x="36" y="232" width="286" height="92" rx="3"/><text class="t" x="54" y="264">Approval required</text><text class="s" x="54" y="286">The action waits</text></g>
-          <g class="pnode" data-on="permitted uncertain"><rect x="36" y="344" width="286" height="92" rx="3"/><text class="t" x="54" y="376">Permitted</text><text class="s" x="54" y="398">The supported execution path</text><text class="s" x="54" y="418">carries it out</text></g>
-          <g class="pnode" data-on="permitted"><rect x="64" y="456" width="258" height="92" rx="3"/><text class="t" x="82" y="488">Completed</text><text class="s" x="82" y="510">Records the result</text></g>
-          <g class="pnode" data-on="uncertain"><rect x="64" y="568" width="258" height="92" rx="3"/><text class="t" x="82" y="600">Fails or uncertain</text><text class="s" x="82" y="622">Must not be described</text><text class="s" x="82" y="642">as completed</text></g>
-          <g class="prail" data-on="approval permitted uncertain"><text x="8" y="688">EVERY ACTION IS WRITTEN TO THE</text><text x="8" y="706">RECORD BEFORE IT IS CARRIED OUT</text><line x1="8" y1="720" x2="322" y2="720"/></g>
-          </svg>
-        <p class="sr" id="pathLive" aria-live="polite"></p>
-      </figure>
-      <div class="prose arch2-copy">
-        <p>This illustration follows a supported governed path. A follow-up is prepared and checked against the company&rsquo;s current authority. <span class="scn" data-scn="approval">Where the approved scope requires approval, the action waits.</span> <span class="scn" data-scn="permitted">Where it is permitted, the supported execution path carries it out and records the result.</span> <span class="scn" data-scn="uncertain">If it fails or remains uncertain, the system must not describe it as completed.</span></p>
-        <p class="hint">Choose an outcome. The diagram and this paragraph mark the same step.</p>
+  </section>
+  <section id="contact">
+    <div class="wrap">
+      <p class="overline">Talk to Dominus Foundry</p>
+      <h2>What would you <em>delegate?</em></h2>
+      <p id="audience">Bring one real task. We’ll walk through what Sabina needs to read, who can approve it and what you can verify afterward.</p>
+      <div class="ctas">
+        <a class="primary" href="mailto:mark@dominusfoundry.com?subject=DominusOS%20%E2%80%94%20Governance%20Question">Start a conversation <svg><use href="#out"/></svg></a>
+        <a href="tel:+15055201433" class="simple">Call (505) 520-1433</a>
       </div>
     </div>
-      <details class="more reveal">
-        <summary>Read the technical detail <span class="plus" aria-hidden="true"></span></summary>
-        <div class="more-body prose detail-list">
-          <div><span class="k">Record and permit</span><p>On supported governed paths, an attempted action has a record before execution. External effects admitted to the permit path require a signed, single-use token bound to the tenant, capability, exact arguments and time window. A verifier checks the signature; the authority service mints the permit. This does not establish coverage for every capability or channel.</p></div>
-          <div><span class="k">Restrictions, not grants</span><p>The supported rule grammar expresses restrictions, not grants. It does not treat an owner restriction as permission to spend or a model suggestion as a standing rule. Verify that one-time approval is bound to the exact revision, consumed and expired on the deployed path.</p></div>
-          <div><span class="k">Attestation</span><p>The attestation design binds admitted capabilities to signed, time-limited evidence and a code revision. Lapsed or mismatched evidence must return covered capabilities to propose-only. Check that behavior for the exact deployed path; the design does not certify fleet-wide coverage.</p></div>
-          <div><span class="k">Receipt before speech</span><p>On supported completion-check paths, a booking, payment or change needs a committed result before it is described as complete. Test the exact channel and failure handling; this is not evidence that every sentence is checked.</p></div>
-          <div><span class="k">Written once</span><p>The governed-record design appends grants, rule changes, revocations and approvals while retaining their history. Inspect deployed access controls and retention before treating that record as tamper-evident; an architectural requirement is not proof that no administrator can change storage.</p></div>
-        </div>
-      </details>
-  </div>
-</section>
-
-<!-- ================================================= UNDERSTANDING vs PERMISSION: two tiles -->
-<section class="chap" id="direction" data-n="IV" data-name="Understanding vs. permission" aria-labelledby="h-direction">
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">Where It Fits</p>
-      <h2 class="big" id="h-direction">What the model understands is separate from what the system permits.</h2>
-      <p class="chap-lead">Teaching Sabina, the company memory she keeps, and the training of the core model are different mechanisms. None of them widens her authority. As useful company knowledge carries forward, she can understand more of the work; what she may act on still comes only from what your company has granted.</p>
-    </header>
-    <div class="pair">
-      <div class="tile pair-tile reveal">
-        <span class="mono-label">Understanding</span>
-        <h3 class="pt-t">What the model understands</h3>
-        <ul class="pt-list">
-          <li>A core model trained and operated by Foundry</li>
-          <li>Proprietary memory and teaching systems</li>
-          <li>The company memory she keeps</li>
-        </ul>
-        <span class="pt-arrow" aria-hidden="true">Can grow</span>
-      </div>
-      <div class="pair-div reveal" aria-hidden="true"><span>None of them widens her authority.</span></div>
-      <div class="tile pair-tile pair-tile-dark reveal" style="--i:1">
-        <span class="mono-label">DominusOS</span>
-        <h3 class="pt-t">What the system permits</h3>
-        <ul class="pt-list">
-          <li>Responsibilities, grants and conditions</li>
-          <li>Approvals and revocations</li>
-          <li>The record of what was permitted and done</li>
-        </ul>
-        <span class="pt-arrow" aria-hidden="true">What your company has granted</span>
-      </div>
-    </div>
-    <details class="more reveal">
-      <summary>Read the detail <span class="plus" aria-hidden="true"></span></summary>
-      <div class="more-body prose">
-        <p>Sabina runs on a core model trained and operated by Foundry. Our proprietary memory and teaching systems shape that foundation around your company, while your permissions define what she may do. DominusOS is the part that holds those permissions: the responsibilities, grants, conditions, approvals, and revocations your company sets, and the record of what was permitted and done.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================================================= KILL SWITCH: one dark tile, claim and limits together -->
-<section class="chap chap-alt" id="kill-switch" data-n="V" data-name="Kill switch" aria-labelledby="h-kill">
-  <div class="wrap">
-    <div class="kill tile-dark reveal">
-      <div class="kill-head">
-        <svg class="kill-glyph" viewBox="0 0 96 48" aria-hidden="true"><rect x="1" y="1" width="94" height="46" rx="23" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="17" fill="currentColor"/></svg>
-        <p class="kicker">Kill Switch</p>
-        <h2 class="big" id="h-kill">One switch stops new work on gated paths.</h2>
-      </div>
-      <div class="kill-body">
-        <p>A single stop command refuses new sessions, marks active ones stopped, and closes the calls and sends already gated behind it. It states its own limits rather than promising more than it does: a caller already mid-sentence may hear up to one more line before the line closes, and the switch does not yet reach every process Sabina touches. The stop is fail-closed &mdash; until it is deliberately resumed, gated sends stay blocked.</p>
-        <div class="kill-limits">
-          <span class="mono-label">Its limits, stated plainly</span>
-          <p>Anyone told this switch is instantaneous everywhere has been told something that is not yet true. Extending its reach across every path, and rehearsing it on a schedule so it is exercised before the day it is needed, is work still ahead &mdash; not a claim on this page.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================= PROOF: status ledger -->
-<section class="chap" id="production" data-n="VI" data-name="Reported scope" aria-labelledby="h-production">
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">Implementation scope</p>
-      <h2 class="big" id="h-production">Supported work paths. Verify the deployment.</h2>
-      <p class="chap-lead">The ledger records Foundry&rsquo;s reported implementation scope. Verify the path, version and runtime evidence before relying on a control.</p>
-    </header>
-    <div class="ledger2-tools reveal">
-      <div class="seg" id="ledgerSeg" role="radiogroup" aria-label="Filter by status">
-        <button type="button" role="radio" data-v="all" aria-checked="true">All <span class="count">7</span></button>
-        <button type="button" role="radio" data-v="live" aria-checked="false">Reported running <span class="count">3</span></button>
-        <button type="button" role="radio" data-v="notyet" aria-checked="false">Not yet true <span class="count">4</span></button>
-      </div>
-    </div>
-    <ul class="ledger2 reveal" id="ledger2">
-      <li data-st="live"><span class="st st-live">Reported running</span><span class="lt">supported governed actions are recorded before execution</span></li>
-      <li data-st="live"><span class="st st-live">Reported running</span><span class="lt">actions admitted to the permit path require a signed permit</span></li>
-      <li data-st="live"><span class="st st-live">Reported running</span><span class="lt">a stop switch can halt new work on the gated paths described above</span></li>
-      <li data-st="notyet"><span class="st st-not">Not yet true</span><span class="lt">the switch does not yet reach every process Sabina touches</span></li>
-      <li data-st="notyet"><span class="st st-not">Not yet true</span><span class="lt">there is no automated planner that proposes and ships its own changes to production traffic</span></li>
-      <li data-st="notyet"><span class="st st-not">Not yet true</span><span class="lt">cross-company pattern-sharing is not operating today</span></li>
-      <li data-st="notyet"><span class="st st-not">Not yet true</span><span class="lt">there is no rehearsed kill-switch drill on the record</span></li>
-    </ul>
-    <p class="chap-note reveal">Foundry operates Sabina with Forge included. Moving agreed work into Forge is preferred; retained software needs a supported API connection. Specialist tools are confirmed in writing.</p>
-    <details class="more reveal">
-      <summary>Read the full statement <span class="plus" aria-hidden="true"></span></summary>
-      <div class="more-body prose">
-        <p>Foundry reports governance on supported work paths: records before execution, exact permits on admitted paths and a stop switch for gated work. The September 24 formal-model receipt checks the linked addendum against its named specification run. It is not a runtime audit or certification of every deployed capability.</p>
-        <p>What is not yet true: there is no automated planner that proposes and ships its own changes to production traffic; cross-company pattern-sharing is not operating today; and there is no rehearsed kill-switch drill on the record.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================================================= WHY: before / after -->
-<section class="chap chap-alt" id="problem" data-n="VII" data-name="Why it matters" aria-labelledby="h-problem">
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">The Problem</p>
-      <h2 class="big" id="h-problem">Systems that act without a record erode trust. Systems that cannot explain themselves erode confidence.</h2>
-      <p class="chap-lead">Monitoring tells you what already happened. Governance has to answer a different question before the fact: what is this system permitted to do right now, and can it prove it stayed inside that boundary.</p>
-    </header>
-    <div class="ba reveal" role="img" aria-label="Governance answers before the action; monitoring reports after it.">
-      <div class="ba-side ba-gov tile-dark"><span class="mono-label">Before the fact</span><span class="ba-t">Governance</span><span class="ba-q">What is this system permitted to do right now?</span></div>
-      <div class="ba-act"><span>The action</span></div>
-      <div class="ba-side tile"><span class="mono-label">After</span><span class="ba-t">Monitoring</span><span class="ba-q">What already happened.</span></div>
-    </div>
-    <details class="more reveal">
-      <summary>Read the detail <span class="plus" aria-hidden="true"></span></summary>
-      <div class="more-body prose">
-        <p>Most AI tools force a choice between capability and accountability. Either a system acts freely &mdash; creating risk nobody can trace back to a decision &mdash; or it is locked down so tightly it cannot do real work. As AI takes on more of an organization&rsquo;s work, the owner still has to answer for outcomes they did not personally review.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================================================= WHO + BOUNDARIES: statement, then a tile -->
-<section class="chap statement-chap" id="audience" data-n="VIII" data-name="Who it&rsquo;s for" aria-labelledby="h-audience">
-  <div class="wrap">
-    <header class="chap-head reveal">
-      <p class="kicker">Who It&rsquo;s For</p>
-      <h2 class="big" id="h-audience">Built for people who must account for every decision.</h2>
-    </header>
-    <p class="statement2 reveal">DominusOS is built for operators and owners who cannot afford black boxes &mdash; and cannot afford to slow down to avoid them. It assumes someone must always be able to explain what happened, why it happened, and who authorized it. On supported governed paths, authority is checked before execution and the outcome has a record.</p>
-    <article class="tile bound reveal" id="foundation" data-n="IX" data-name="Company boundaries" aria-labelledby="h-foundation">
-      <p class="kicker">Company Boundaries</p>
-      <h3 class="pt-t bound-t" id="h-foundation">Your company&rsquo;s knowledge and permissions stay your company&rsquo;s.</h3>
-      <div class="prose">
-        <p>Your company&rsquo;s knowledge, memory, operating instructions, and permissions remain specific to your company. Access follows the sources and authority you approve, and supported governed sessions require a verified company claim before acting.</p>
-        <p>For people who must protect discretion, confidentiality, and fiduciary duty, this is not a feature. It is the reason to choose DominusOS.</p>
-        <p>Any future use of eligible derived information beyond providing your company&rsquo;s service requires separate, specific agreement. See Sabina&rsquo;s <a href="https://withsabina.ai/trust">trust and company-data page</a> for how company information is handled.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================================================= CONTACT: back on the stage -->
-<section class="stage cta2" id="contact" data-n="X" data-name="Contact" aria-labelledby="h-contact">
-  <div class="wrap cta2-in reveal">
-    <img src="/assets/brand/dominusos-shield-96.png" alt="" width="56" height="56">
-    <p class="kicker">Contact</p>
-    <h2 class="big" id="h-contact">Talk to Dominus Foundry.</h2>
-    <p class="chap-lead">For the people accountable for delegated work: bring a specific action, source, and authority question. We will distinguish the public operating model from the coverage demonstrated by the current work.</p>
-    <div class="hero2-actions">
-      <a class="pill pill-solid" href="mailto:mark@dominusfoundry.com?subject=DominusOS%20%E2%80%94%20Governance%20Question">Start a Conversation <span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a class="pill pill-ghost" href="https://withsabina.ai/evaluate">See Sabina work</a>
-      <a class="pill pill-ghost num" href="tel:+15055201433">Call (505) 520-1433</a>
-      <a class="pill pill-ghost" href="#top">Return to the top</a>
-    </div>
-    <p class="hero2-note"><a href="https://withsabina.ai/evaluate">Start with the work and company information you want to evaluate. <span class="arr" aria-hidden="true">&rarr;</span></a></p>
-  </div>
-</section>
+  </section>
 </main>
-
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="/assets/brand/dominusos-shield-96.png" alt="DominusOS crest" width="52" height="52">
-      <div>
-        <span class="brand-name">DominusOS</span>
-        <p>DominusOS is the authority and execution-control layer Dominus Foundry built for Sabina.</p>
-      </div>
-    </div>
-    <p class="foot-note">&copy; 2026 Dominus Foundry. All rights reserved.<br><a class="num" href="tel:+15055201433">(505) 520-1433</a><br><a class="u" href="/privacy">Privacy notice</a><br><a class="u" href="/privacy#choice" data-consent-open>Your privacy choices</a></p>
-    <nav class="foot-pages" aria-label="Pages">
-      <a href="/" aria-current="page">DominusOS</a>
-      <a href="/whitepaper">White Paper (March 2026, historical)</a>
-      <a href="/privacy">Privacy notice</a>
-    </nav>
-    <div class="foot-appearance">
-      <h2>Appearance</h2>
-      <div class="seg seg-theme" role="radiogroup" aria-label="Appearance">
-        <button type="button" role="radio" data-v="system" aria-checked="true" aria-label="Match system"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg><span class="lbl">System</span></button>
-        <button type="button" role="radio" data-v="dark" aria-checked="false" aria-label="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg><span class="lbl">Dark</span></button>
-        <button type="button" role="radio" data-v="light" aria-checked="false" aria-label="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><span class="lbl">Light</span></button>
-      </div>
-    </div>
+<footer><div class="wrap">
+  <a class="brand" href="#top" aria-label="DominusOS home"><img width="36" height="36" alt="" src="/assets/brand/dominusos-shield-96.png">Dominus<span>OS</span></a>
+  <div><a href="/privacy">Privacy</a><a href="/privacy#choice" data-consent-open>Your privacy choices</a><a href="#top">Back to top <svg class="up"><use href="#forward"/></svg></a></div>
+  <small>© 2026 <a href="https://dominusfoundry.com/">Dominus Foundry</a> · Fide et Familia</small>
+</div>
+<div class="wrap partners">
     <div class="badge-slot">
       <a class="nv-badge" href="https://www.nvidia.com/en-us/startups/" rel="noopener"><img src="/assets/brand/nvidia-inception-program-badge.svg" alt="Dominus Foundry is a member of NVIDIA Inception" width="241" height="104"></a>
     </div>
     <p class="nv-legal">&copy; 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
-    <p class="foot-endorse"><img src="/assets/brand/dominusos-shield-96.png" alt="" width="16" height="16">DominusOS, by Dominus Foundry</p>
-  </div>
-</footer>
-
-<script src="/assets/site.js?v=20261112a"></script>
-<script src="/assets/hero-seal.js?v=20261112b" defer></script>
-<!-- Ask Sabina (2026-11-16): the one shared widget, served by withsabina.ai so every site runs the same version. -->
+</div></footer>
 <script src="https://withsabina.ai/sabina-chat/sabina-chat.js" defer></script>
 </body>
 </html>
