@@ -141,6 +141,17 @@
       ],
       "destination": "https://dominusos.ai/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.dominusos.ai"
+        }
+      ],
+      "destination": "https://dominusos.ai/$1",
+      "permanent": true
     }
   ]
 }
